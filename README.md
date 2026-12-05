@@ -54,4 +54,4 @@ The precise venue block/address should be confirmed with the family before shari
 
 ## Sound
 
-The supplied YouTube wedding song opens in a visible player when the envelope is opened. Playback is requested automatically; if the browser blocks it, use the YouTube player's play control. The player can be stopped and closed from its header.
+Opening the envelope starts a gentle original piano instrumental stored locally at `public/audio/walima-piano.wav`; it does not depend on YouTube or an external music service. Browsers may block autoplay, so the compact player includes play, pause and stop controls.

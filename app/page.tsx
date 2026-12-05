@@ -1,10 +1,10 @@
  "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowDown, ArrowUpRight, CalendarDays, Check, ChevronDown, Clock3,
-  Copy, Crown, Gem, Languages, MapPin, MessageCircle, Phone,
-  X
+  Copy, Crown, Gem, Languages, MapPin, MessageCircle, Music2, Pause,
+  Phone, Play, X
 } from "lucide-react";
 
 const eventDate = new Date("2026-12-27T21:00:00+05:00");
@@ -21,10 +21,15 @@ const copy = {
     openEnvelope: "OPEN YOUR INVITATION",
     envelopeHint: "A little surprise is waiting inside",
     opening: "WITH LOVE & BLESSINGS",
-    musicLabel: "YOUTUBE · DULHE KA SEHRA",
-    musicHelp: "If it does not start automatically, press play or open the video on YouTube.",
-    openYouTube: "OPEN ON YOUTUBE",
+    musicLabel: "WALIMA · SOFT PIANO",
+    musicPlaying: "ORIGINAL GENTLE INSTRUMENTAL",
+    musicPaused: "MUSIC PAUSED",
+    musicError: "PLAY TO TRY AGAIN",
+    playMusic: "PLAY MUSIC",
+    pauseMusic: "PAUSE MUSIC",
     closeMusic: "STOP & CLOSE",
+    cardKicker: "A FAMILY CELEBRATION",
+    cardTitle: "Walima Invitation",
     scroll: "A NIGHT OF BLESSINGS & BEAUTIFUL BEGINNINGS",
     inviteEyebrow: "IN THE NAME OF ALLAH, THE MOST MERCIFUL",
     inviteTitle: "With immense joy",
@@ -45,7 +50,7 @@ const copy = {
     message: "SEND A MESSAGE", close: "CLOSE INVITATION",
     footer: "Some moments become memories. Some memories become forever.",
     footerSmall: "MADE WITH GRATITUDE · MUHAMMAD JAHANGIR KHAN",
-    soundOn: "SOUND ON", soundOff: "SOUND OFF", language: "اردو",
+    language: "اردو",
     program: "THE EVENING", programTitle: "A beautiful evening, shared together",
     program1: "Guest arrival", program2: "Dinner is served",
     familyNames: "With warm regards",
@@ -56,10 +61,15 @@ const copy = {
     openEnvelope: "دعوت نامہ کھولیں",
     envelopeHint: "ایک خوبصورت تحفہ آپ کا منتظر ہے",
     opening: "محبت اور دعاؤں کے ساتھ",
-    musicLabel: "یوٹیوب · دلہے کا سہرا",
-    musicHelp: "اگر خود نہ چلے تو player میں play کریں یا YouTube پر کھولیں۔",
-    openYouTube: "یوٹیوب پر کھولیں",
+    musicLabel: "نرم پیانو کی دھن",
+    musicPlaying: "پُرسکون، اپنی دھن",
+    musicPaused: "موسیقی رکی ہوئی ہے",
+    musicError: "دوبارہ چلانے کے لیے پلے کریں",
+    playMusic: "موسیقی چلائیں",
+    pauseMusic: "موسیقی روکیں",
     closeMusic: "بند کریں",
+    cardKicker: "خاندان کی خوشی",
+    cardTitle: "دعوتِ ولیمہ",
     scroll: "برکتوں اور خوشیوں بھری ایک شام",
     inviteEyebrow: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
     inviteTitle: "نہایت مسرت کے ساتھ",
@@ -80,7 +90,7 @@ const copy = {
     message: "پیغام بھیجیں", close: "دعوت نامہ بند کریں",
     footer: "کچھ لمحات یاد بن جاتے ہیں، اور کچھ یادیں ہمیشہ کے لیے۔",
     footerSmall: "دعاؤں اور محبتوں کے ساتھ · محمد جہانگیر خان",
-    soundOn: "آواز بند کریں", soundOff: "آواز بند ہے", language: "English",
+    language: "English",
     program: "تقریب کا شیڈول", programTitle: "ایک خوبصورت شام، سب کے نام",
     program1: "مہمانوں کی آمد", program2: "عشائیہ",
     familyNames: "متمنی شرکت",
@@ -89,9 +99,12 @@ const copy = {
 };
 
 export default function Home() {
+  const musicRef = useRef<HTMLAudioElement>(null);
   const [introStage, setIntroStage] = useState<"curtain" | "envelope" | "opening">("curtain");
   const [revealed, setRevealed] = useState(false);
-  const [musicStarted, setMusicStarted] = useState(false);
+  const [musicVisible, setMusicVisible] = useState(false);
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const [musicError, setMusicError] = useState(false);
   const [lang, setLang] = useState<"en" | "ur">("en");
   const [copied, setCopied] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
@@ -121,8 +134,10 @@ export default function Home() {
   }, [introStage, revealed]);
 
   useEffect(() => {
+    const audio = musicRef.current;
     return () => {
       document.body.classList.remove("invitation-open", "curtains-open");
+      audio?.pause();
     };
   }, []);
 
@@ -185,6 +200,32 @@ export default function Home() {
     }
   }
 
+  function toggleMusic() {
+    const audio = musicRef.current;
+    if (!audio) {
+      setMusicError(true);
+      return;
+    }
+
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+
+    setMusicError(false);
+    audio.volume = 0.24;
+    void audio.play().catch((error: unknown) => {
+      console.error("Unable to play the Walima instrumental.", error);
+      setMusicError(true);
+    });
+  }
+
+  function closeMusic() {
+    musicRef.current?.pause();
+    setMusicPlaying(false);
+    setMusicVisible(false);
+  }
+
   function saveDate() {
     const timestamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
     const ics = [
@@ -205,7 +246,8 @@ export default function Home() {
 
   function revealInvitation() {
     if (introStage !== "envelope") return;
-    setMusicStarted(true);
+    setMusicVisible(true);
+    toggleMusic();
     setIntroStage("opening");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.setTimeout(() => {
@@ -240,7 +282,7 @@ export default function Home() {
                   <span className="envelope-art" aria-hidden="true">
                     <span className="envelope-letter">
                       <span className="envelope-letter-mark">J<span>&</span>K</span>
-                      <span className="envelope-letter-title">WALIMA INVITATION</span>
+                      <span className={`envelope-letter-title ${ur ? "urdu" : ""}`} dir={ur ? "rtl" : "ltr"}>{t.cardTitle}</span>
                       <span className="envelope-letter-date">27 · 12 · 2026</span>
                     </span>
                     <span className="envelope-pocket" />
@@ -310,14 +352,17 @@ export default function Home() {
                 <div className="art-card-inner">
                   <div className="art-corner corner-tl" /><div className="art-corner corner-tr" />
                   <div className="art-corner corner-bl" /><div className="art-corner corner-br" />
+                  <div className="art-crest">J<span>&</span>K</div>
+                  <p className="art-kicker">{t.cardKicker}</p>
                   <Ornament />
                   <p className="art-bismillah urdu" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
                   <div className="art-flourish">❧</div>
-                  <h3 className="urdu" dir="rtl">دعوتِ ولیمہ</h3>
-                  <p className="art-person urdu" dir="rtl">محمد جہانگیر خان</p>
+                  <h3 className={ur ? "urdu" : ""} dir={ur ? "rtl" : "ltr"}>{t.cardTitle}</h3>
+                  <p className={`art-person ${ur ? "urdu" : ""}`} dir={ur ? "rtl" : "ltr"}>{ur ? "محمد جہانگیر خان" : "MUHAMMAD JAHANGIR KHAN"}</p>
                   <div className="art-rule"><span>✦</span></div>
-                  <p className="art-details">SUNDAY · 27 DECEMBER 2026</p>
-                  <p className="art-details">GATHERING 9:00 PM · DINNER 9:30 PM</p>
+                  <p className={`art-details ${ur ? "urdu" : ""}`} dir={ur ? "rtl" : "ltr"}>{t.date}</p>
+                  <p className={`art-details ${ur ? "urdu" : ""}`} dir={ur ? "rtl" : "ltr"}>{t.gathering}</p>
+                  <p className={`art-details ${ur ? "urdu" : ""}`} dir={ur ? "rtl" : "ltr"}>{t.dinner}</p>
                   <div className="art-bottom"><Ornament /></div>
                 </div>
               </div>
@@ -430,19 +475,30 @@ export default function Home() {
         </div>
       </div>}
 
-      {musicStarted && <aside className="music-player" aria-label={t.musicLabel}>
+      <audio
+        className="ambient-audio"
+        ref={musicRef}
+        src="/audio/walima-piano.wav"
+        loop
+        preload="none"
+        onPlay={() => setMusicPlaying(true)}
+        onPause={() => setMusicPlaying(false)}
+        onError={() => setMusicError(true)}
+      />
+      {musicVisible && <aside className={`music-player ${musicPlaying ? "is-playing" : ""}`} aria-label={t.musicLabel}>
         <div className="music-player-heading">
-          <span>{t.musicLabel}</span>
-          <button onClick={() => setMusicStarted(false)} aria-label={t.closeMusic}><X size={15}/></button>
+          <div className="music-player-track">
+            <Music2 size={17} aria-hidden="true"/>
+            <span>{t.musicLabel}<small aria-live="polite">{musicError ? t.musicError : musicPlaying ? t.musicPlaying : t.musicPaused}</small></span>
+            <span className="music-equalizer" aria-hidden="true"><i/><i/><i/></span>
+          </div>
+          <div className="music-player-actions">
+            <button onClick={toggleMusic} aria-label={musicPlaying ? t.pauseMusic : t.playMusic} aria-pressed={musicPlaying}>
+              {musicPlaying ? <Pause size={15}/> : <Play size={15}/>}
+            </button>
+            <button onClick={closeMusic} aria-label={t.closeMusic}><X size={15}/></button>
+          </div>
         </div>
-        <iframe
-          title="Dulhe Ka Sehra - HD VIDEO SONG _ Akshay Kumar _ Shilpa Shetty _Dhadkan _90_s Bollywood Marriage Song"
-          src="https://www.youtube-nocookie.com/embed/RGO3sRCf4Tk?autoplay=1&controls=1&playsinline=1&loop=1&playlist=RGO3sRCf4Tk"
-          allow="autoplay; encrypted-media; picture-in-picture"
-          referrerPolicy="strict-origin-when-cross-origin"
-          allowFullScreen
-        />
-        <p>{t.musicHelp} <a href="https://youtu.be/RGO3sRCf4Tk" target="_blank" rel="noopener noreferrer">{t.openYouTube}</a></p>
       </aside>}
     </main>
   );
