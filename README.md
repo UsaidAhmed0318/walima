@@ -1,6 +1,6 @@
-# Jahangir Weds Rayyan — Walima Invitation
+# Jahangir Weds Rayyan — Valima Invitation
 
-A premium, responsive, bilingual Walima invitation website.
+A premium, responsive, bilingual Valima invitation website.
 
 ## Start locally
 

@@ -17,11 +17,11 @@ const contacts = [
 
 const copy = {
   en: {
-    pretitle: "WALIMA CELEBRATION · 2026",
+    pretitle: "VALIMA CELEBRATION · 2026",
     openEnvelope: "OPEN YOUR INVITATION",
     envelopeHint: "A little surprise is waiting inside",
     opening: "WITH LOVE & BLESSINGS",
-    musicLabel: "WALIMA · SOFT PIANO",
+    musicLabel: "VALIMA · SOFT PIANO",
     musicPlaying: "ORIGINAL GENTLE INSTRUMENTAL",
     musicPaused: "MUSIC PAUSED",
     musicError: "PLAY TO TRY AGAIN",
@@ -29,13 +29,13 @@ const copy = {
     pauseMusic: "PAUSE MUSIC",
     closeMusic: "STOP & CLOSE",
     cardKicker: "A FAMILY CELEBRATION",
-    cardTitle: "Walima Invitation",
+    cardTitle: "Valima Invitation",
     couple: "JAHANGIR WEDS RAYYAN",
     scroll: "A NIGHT OF BLESSINGS & BEAUTIFUL BEGINNINGS",
     inviteEyebrow: "IN THE NAME OF ALLAH, THE MOST MERCIFUL",
     inviteTitle: "With immense joy",
-    inviteText: "We are grateful to Allah Almighty for blessing us with the opportunity to celebrate the beautiful Sunnah of our beloved Prophet ﷺ. With hearts full of gratitude, we request the honour of your presence at the Walima reception of our beloved son.",
-    walima: "The Walima Reception",
+    inviteText: "We are grateful to Allah Almighty for blessing us with the opportunity to celebrate the beautiful Sunnah of our beloved Prophet ﷺ. With hearts full of gratitude, we request the honour of your presence at the Valima reception of our beloved son.",
+    walima: "The Valima Reception",
     hosted: "Hosted with love by",
     host: "Muhammad Javed Khan",
     request: "Your presence, prayers and good wishes will make this occasion truly unforgettable.",
@@ -217,7 +217,7 @@ export default function Home() {
     setMusicError(false);
     audio.volume = 0.24;
     void audio.play().catch((error: unknown) => {
-      console.error("Unable to play the Walima instrumental.", error);
+      console.error("Unable to play the Valima instrumental.", error);
       setMusicError(true);
     });
   }
@@ -231,18 +231,18 @@ export default function Home() {
   function saveDate() {
     const timestamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
     const ics = [
-      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Walima Invitation//EN",
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Valima Invitation//EN",
       "BEGIN:VEVENT", "UID:walima-jahangir-rayyan-20261227@example.com",
       `DTSTAMP:${timestamp}`, "DTSTART:20261227T160000Z",
       "DTEND:20261227T183000Z",
-      "SUMMARY:Walima Reception - Jahangir Weds Rayyan",
+      "SUMMARY:Valima Reception - Jahangir Weds Rayyan",
       "LOCATION:Four Season Banquet C, Johar Mor, Karachi",
       "DESCRIPTION:Gathering at 9:00 PM. Dinner at 9:30 PM.",
       "END:VEVENT", "END:VCALENDAR"
     ].join("\r\n");
     const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
     const a = document.createElement("a");
-    a.href = url; a.download = "muhammad-jahangir-khan-walima.ics"; a.click();
+    a.href = url; a.download = "muhammad-jahangir-khan-valima.ics"; a.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
@@ -264,7 +264,7 @@ export default function Home() {
     <main className={`royal-site ${ur ? "urdu-mode" : ""}`} lang={lang}>
       <div className="noise" />
       {!revealed && (
-        <section className="gate" aria-label="Welcome to the Walima invitation">
+        <section className="gate" aria-label="Welcome to the Valima invitation">
           <div className="gate-stars"><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span></div>
           <div className={`gate-frame ${introStage === "opening" ? "is-opening" : ""}`}>
             <div className="gate-arch">
@@ -272,7 +272,7 @@ export default function Home() {
                 <div className="intro-brand"><Crown size={17} strokeWidth={1.2} /><span>J<span>&</span>R</span></div>
                 <Ornament />
                 <p className="gate-kicker">{t.pretitle}</p>
-                <h1 className={ur ? "urdu" : ""}>{ur ? "دعوتِ ولیمہ" : "Walima Invitation"}</h1>
+                <h1 className={ur ? "urdu" : ""}>{ur ? "دعوتِ ولیمہ" : "Valima Invitation"}</h1>
                 <p className={`gate-name ${ur ? "urdu" : ""}`} dir={ur ? "rtl" : "ltr"}>{t.couple}</p>
                 <div className="gate-date">27 · 12 · 2026 <span>✧</span> KARACHI</div>
                 <button
@@ -325,7 +325,7 @@ export default function Home() {
             <p className="gold-eyebrow"><span /> {t.pretitle} <span /></p>
             <p className="hero-bismillah urdu" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
             <p className="hero-small">{t.scroll}</p>
-            <h2 className={ur ? "urdu hero-urdu-title" : ""}>{ur ? "دعوتِ ولیمہ" : <>The Walima<span className="gold-period">.</span></>}</h2>
+            <h2 className={ur ? "urdu hero-urdu-title" : ""}>{ur ? "دعوتِ ولیمہ" : <>The Valima<span className="gold-period">.</span></>}</h2>
             <div className="hero-name urdu" dir="rtl">محمد جہانگیر خان</div>
             <p className="hero-name-latin">{t.couple}</p>
             <div className="hero-date-line"><span /> SUNDAY <b>27</b> DECEMBER 2026 <span /></div>
@@ -436,7 +436,7 @@ export default function Home() {
             <div className="family-card-top"><Ornament/><span>{t.contact}</span><Ornament/></div>
             {contacts.map((person) => <div className="contact-line" key={person.phone}>
               <div className="contact-person"><strong>{person.name}</strong><span>{person.phone}</span></div>
-              <a href={`https://wa.me/${person.wa}?text=${encodeURIComponent("Assalam-o-Alaikum, regarding the Walima invitation.")}`} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${person.name}`}><MessageCircle size={17}/></a>
+              <a href={`https://wa.me/${person.wa}?text=${encodeURIComponent("Assalam-o-Alaikum, regarding the Valima invitation.")}`} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${person.name}`}><MessageCircle size={17}/></a>
             </div>)}
             <div className="family-card-bottom">
               <p className="urdu" dir="rtl">متمنی شرکت</p>

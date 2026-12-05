@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-const title = "Jahangir Weds Rayyan | Walima Invitation";
-const description = "Join Jahangir and Rayyan for their Walima celebration on Sunday, 27 December 2026, in Karachi.";
+const title = "Jahangir Weds Rayyan | Valima Invitation";
+const description = "Join Jahangir and Rayyan for their Valima celebration on Sunday, 27 December 2026, in Karachi.";
 const siteUrl = process.env.SITE_URL
   ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`)
   ?? (process.env.VERCEL_URL && `https://${process.env.VERCEL_URL}`)

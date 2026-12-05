@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Jahangir Weds Rayyan — Walima Invitation, 27 December 2026, Karachi";
+export const alt = "Jahangir Weds Rayyan — Valima Invitation, 27 December 2026, Karachi";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -32,7 +32,7 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", position: "relative", textAlign: "center" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 18, color: "#e6d09a", fontFamily: "Arial, sans-serif", fontSize: 15, letterSpacing: "0.32em" }}>
             <span style={{ width: 52, height: 1, background: "#c7a35b" }} />
-            A WALIMA CELEBRATION
+            A VALIMA CELEBRATION
             <span style={{ width: 52, height: 1, background: "#c7a35b" }} />
           </div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 70, height: 70, marginTop: 28, border: "1px solid #dfc27b", borderRadius: "50%", boxShadow: "inset 0 0 0 5px #c7a35b18", color: "#f0d99c", fontSize: 25, letterSpacing: "-0.08em" }}>
