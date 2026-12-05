@@ -30,6 +30,7 @@ const copy = {
     closeMusic: "STOP & CLOSE",
     cardKicker: "A FAMILY CELEBRATION",
     cardTitle: "Walima Invitation",
+    couple: "JAHANGIR WEDS RAYYAN",
     scroll: "A NIGHT OF BLESSINGS & BEAUTIFUL BEGINNINGS",
     inviteEyebrow: "IN THE NAME OF ALLAH, THE MOST MERCIFUL",
     inviteTitle: "With immense joy",
@@ -70,6 +71,7 @@ const copy = {
     closeMusic: "بند کریں",
     cardKicker: "خاندان کی خوشی",
     cardTitle: "دعوتِ ولیمہ",
+    couple: "جہانگیر اور ریان",
     scroll: "برکتوں اور خوشیوں بھری ایک شام",
     inviteEyebrow: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
     inviteTitle: "نہایت مسرت کے ساتھ",
@@ -230,10 +232,10 @@ export default function Home() {
     const timestamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
     const ics = [
       "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Walima Invitation//EN",
-      "BEGIN:VEVENT", "UID:walima-muhammad-jahangir-khan-20261227@example.com",
+      "BEGIN:VEVENT", "UID:walima-jahangir-rayyan-20261227@example.com",
       `DTSTAMP:${timestamp}`, "DTSTART:20261227T160000Z",
       "DTEND:20261227T183000Z",
-      "SUMMARY:Walima Reception - Muhammad Jahangir Khan",
+      "SUMMARY:Walima Reception - Jahangir Weds Rayyan",
       "LOCATION:Four Season Banquet C, Johar Mor, Karachi",
       "DESCRIPTION:Gathering at 9:00 PM. Dinner at 9:30 PM.",
       "END:VEVENT", "END:VCALENDAR"
@@ -267,11 +269,11 @@ export default function Home() {
           <div className={`gate-frame ${introStage === "opening" ? "is-opening" : ""}`}>
             <div className="gate-arch">
               <div className={`arch-inner intro-panel intro-${introStage}`}>
-                <div className="intro-brand"><Crown size={17} strokeWidth={1.2} /><span>J<span>&</span>K</span></div>
+                <div className="intro-brand"><Crown size={17} strokeWidth={1.2} /><span>J<span>&</span>R</span></div>
                 <Ornament />
                 <p className="gate-kicker">{t.pretitle}</p>
                 <h1 className={ur ? "urdu" : ""}>{ur ? "دعوتِ ولیمہ" : "Walima Invitation"}</h1>
-                <p className="gate-name urdu" dir="rtl">محمد جہانگیر خان</p>
+                <p className={`gate-name ${ur ? "urdu" : ""}`} dir={ur ? "rtl" : "ltr"}>{t.couple}</p>
                 <div className="gate-date">27 · 12 · 2026 <span>✧</span> KARACHI</div>
                 <button
                   className={`envelope-trigger ${introStage === "opening" ? "is-opening" : ""}`}
@@ -281,7 +283,7 @@ export default function Home() {
                 >
                   <span className="envelope-art" aria-hidden="true">
                     <span className="envelope-letter">
-                      <span className="envelope-letter-mark">J<span>&</span>K</span>
+                      <span className="envelope-letter-mark">J<span>&</span>R</span>
                       <span className={`envelope-letter-title ${ur ? "urdu" : ""}`} dir={ur ? "rtl" : "ltr"}>{t.cardTitle}</span>
                       <span className="envelope-letter-date">27 · 12 · 2026</span>
                     </span>
@@ -325,7 +327,7 @@ export default function Home() {
             <p className="hero-small">{t.scroll}</p>
             <h2 className={ur ? "urdu hero-urdu-title" : ""}>{ur ? "دعوتِ ولیمہ" : <>The Walima<span className="gold-period">.</span></>}</h2>
             <div className="hero-name urdu" dir="rtl">محمد جہانگیر خان</div>
-            <p className="hero-name-latin">MUHAMMAD JAHANGIR KHAN</p>
+            <p className="hero-name-latin">{t.couple}</p>
             <div className="hero-date-line"><span /> SUNDAY <b>27</b> DECEMBER 2026 <span /></div>
             <a className="discover-link" href="#invitation">{ur ? "دعوت کی تفصیل" : "DISCOVER THE INVITATION"} <ChevronDown size={14} /></a>
           </div>
@@ -352,13 +354,13 @@ export default function Home() {
                 <div className="art-card-inner">
                   <div className="art-corner corner-tl" /><div className="art-corner corner-tr" />
                   <div className="art-corner corner-bl" /><div className="art-corner corner-br" />
-                  <div className="art-crest">J<span>&</span>K</div>
+                  <div className="art-crest">J<span>&</span>R</div>
                   <p className="art-kicker">{t.cardKicker}</p>
                   <Ornament />
                   <p className="art-bismillah urdu" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
                   <div className="art-flourish">❧</div>
                   <h3 className={ur ? "urdu" : ""} dir={ur ? "rtl" : "ltr"}>{t.cardTitle}</h3>
-                  <p className={`art-person ${ur ? "urdu" : ""}`} dir={ur ? "rtl" : "ltr"}>{ur ? "محمد جہانگیر خان" : "MUHAMMAD JAHANGIR KHAN"}</p>
+                  <p className={`art-person ${ur ? "urdu" : ""}`} dir={ur ? "rtl" : "ltr"}>{t.couple}</p>
                   <div className="art-rule"><span>✦</span></div>
                   <p className={`art-details ${ur ? "urdu" : ""}`} dir={ur ? "rtl" : "ltr"}>{t.date}</p>
                   <p className={`art-details ${ur ? "urdu" : ""}`} dir={ur ? "rtl" : "ltr"}>{t.gathering}</p>
@@ -451,7 +453,7 @@ export default function Home() {
 
         <footer className="royal-footer">
           <div className="footer-ornament"><Ornament/></div>
-          <div className="footer-seal">J<span>&</span>K</div>
+          <div className="footer-seal">J<span>&</span>R</div>
           <p className="footer-urdu urdu" dir="rtl">آپ کی آمد ہمارے لیے باعثِ خوشی ہوگی</p>
           <h2 className={ur ? "urdu" : ""}>{t.footer}</h2>
           <div className="footer-date">27 <i/> 12 <i/> 2026</div>

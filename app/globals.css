@@ -160,3 +160,4 @@ body.curtains-open .gate-stars{opacity:.55}
 @media(prefers-reduced-motion:reduce){
   .music-player.is-playing .music-equalizer i{animation:none;transform:none}
 }
+.art-person:not(.urdu){font:600 clamp(13px,1.3vw,16px)/1.6 var(--cinzel);letter-spacing:.07em;color:#604c2c}

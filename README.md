@@ -1,4 +1,4 @@
-# Walima Invitation — Next.js Invitation Experience
+# Jahangir Weds Rayyan — Walima Invitation
 
 A premium, responsive, bilingual Walima invitation website.
 
@@ -20,12 +20,15 @@ npm run build
 npm start
 ```
 
+On Vercel, social-share image URLs use the project's production domain automatically. For other hosting providers, set `SITE_URL` to the public site origin (for example, `https://your-domain.com`) before building.
+
 ## Experience features
 
 - Full-screen invitation entrance with a gold architectural frame and burgundy velvet curtains that open automatically
 - Wax-sealed envelope, fireworks and animated invitation reveal
 - Dark emerald / antique gold / ivory palette
 - Custom SVG ornaments and 3D invitation card
+- Custom J&R Open Graph and Twitter share image
 - Urdu / English toggle
 - Live countdown to the event
 - Event schedule and calendar `.ics` download
